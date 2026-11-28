@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maths &amp; Finance Study Toolkit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="calc-shell" class="study-shell">
+    <header class="study-header">
+      <div>
+        <h1>Maths &amp; Revision Toolkit</h1>
+        <p class="study-sub">Interactive calculators, S4/Nat 5 maths quizzes &amp; computing tools</p>
+      </div>
+      <nav class="study-links" aria-label="Revision Links">
+        <a class="ext-link" href="https://achieve.hashtag-learning.co.uk/" target="_blank" rel="noopener noreferrer">Achieve (Hashtag Learning)</a>
+        <a class="ext-link" href="https://www.bbc.co.uk/bitesize" target="_blank" rel="noopener noreferrer">BBC Bitesize</a>
+      </nav>
+    </header>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-calc" type="button">Calculator</button>
+      <button class="tab-btn" data-tab="tab-mortgage" type="button">Mortgage Calculator</button>
+      <button class="tab-btn" data-tab="tab-base" type="button">Binary / Hex</button>
+      <button class="tab-btn" data-tab="tab-quizzes" type="button">5 Maths Quizzes</button>
+    </div>
+
+    <section id="tab-calc" class="tab-panel">
+      <div class="calc-card">
+        <div id="calc-display" class="calc-display">0</div>
+        <div class="calc-grid">
+          <button data-key="C" type="button">C</button><button data-key="(" type="button">(</button><button data-key=")" type="button">)</button><button data-key="/" type="button">/</button>
+          <button data-key="7" type="button">7</button><button data-key="8" type="button">8</button><button data-key="9" type="button">9</button><button data-key="*" type="button">*</button>
+          <button data-key="4" type="button">4</button><button data-key="5" type="button">5</button><button data-key="6" type="button">6</button><button data-key="-" type="button">-</button>
+          <button data-key="1" type="button">1</button><button data-key="2" type="button">2</button><button data-key="3" type="button">3</button><button data-key="+" type="button">+</button>
+          <button data-key="0" type="button">0</button><button data-key="." type="button">.</button><button data-key="=" class="eq" type="button">=</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-mortgage" class="tab-panel hidden">
+      <div class="tool-card">
+        <h2>UK Mortgage Repayment Calculator</h2>
+        <div class="form-grid">
+          <label>Property Price (£)<input id="mtg-price" type="number" value="220000" min="1000" step="1000" /></label>
+          <label>Deposit (£)<input id="mtg-deposit" type="number" value="22000" min="0" step="500" /></label>
+          <label>Interest Rate (% APR)<input id="mtg-rate" type="number" value="4.5" min="0" max="30" step="0.1" /></label>
+          <label>Term (Years)<input id="mtg-years" type="number" value="25" min="1" max="40" step="1" /></label>
+        </div>
+        <button id="mtg-calc-btn" class="primary-btn" type="button">Calculate Repayments</button>
+        <div class="mtg-results">
+          <div class="stat-box"><span>Monthly Payment</span><strong id="mtg-monthly">£1,100.55</strong></div>
+          <div class="stat-box"><span>Total Repayable</span><strong id="mtg-total">£330,165.00</strong></div>
+          <div class="stat-box"><span>Total Interest</span><strong id="mtg-interest">£132,165.00</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-base" class="tab-panel hidden">
+      <div class="tool-card">
+        <h2>Number Base Converter (Nat 5 Computing)</h2>
+        <p class="study-sub">Type into any box to convert live between Denary, Binary, and Hexadecimal</p>
+        <div class="form-grid" style="margin-top:14px;">
+          <label>Denary (Base 10)<input id="conv-dec" type="text" value="201" placeholder="e.g. 201" /></label>
+          <label>Binary (Base 2)<input id="conv-bin" type="text" value="11001001" placeholder="e.g. 11001001" /></label>
+          <label>Hexadecimal (Base 16)<input id="conv-hex" type="text" value="C9" placeholder="e.g. C9" /></label>
+        </div>
+        <p id="conv-bits" class="study-sub">Bit length: 8 bits (1 byte)</p>
+      </div>
+    </section>
+
+    <section id="tab-quizzes" class="tab-panel hidden">
+      <div class="tool-card">
+        <div class="quiz-header">
+          <div>
+            <h2>Maths Practice Quizzes (5 Topics)</h2>
+            <p class="study-sub">Pick a topic below and test your working</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="quiz-score-badge" class="badge cached">Score: 0 / 0</span>
+            <button id="quiz-retry-btn" class="btn-secondary" type="button">Retry Topic</button>
+          </div>
+        </div>
+        <div id="quiz-topic-bar" class="quiz-topics"></div>
+        <div id="quiz-questions" class="quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="auth-modal" class="modal hidden">
+    <form id="auth-form" class="modal-card">
+      <h2>Access</h2>
+      <input id="auth-user" type="text" placeholder="Username" autocomplete="username" required />
+      <input id="auth-pass" type="password" placeholder="Passphrase" autocomplete="current-password" required />
+      <button type="submit">Unlock</button>
+      <p id="auth-status"></p>
+    </form>
+  </div>
+
+  <section id="arcade-hub" class="hub hidden">
+    <header class="hub-header">
+      <div>
+        <h1>Arcade</h1>
+        <p id="hub-subtitle" class="hub-sub">Offline-cached vault &amp; retro emulator</p>
+        <p id="storage-meter" class="storage-sub">Calculating browser storage...</p>
+      </div>
+      <div class="hub-controls">
+        <input id="game-search" class="search-input" type="search" placeholder="Search games &amp; ROMs..." />
+        <button id="random-game-btn" class="btn-secondary" type="button" title="Launch a random game">Random Game</button>
+        <button id="export-saves-btn" class="btn-secondary" type="button" title="Download saves JSON">Export Saves</button>
+        <button id="import-saves-btn" class="btn-secondary" type="button" title="Restore saves JSON">Import Saves</button>
+        <input id="import-saves-file" type="file" accept=".json,application/json" class="hidden" />
+        <button id="sync-saves-btn" class="btn-secondary" type="button" title="Sync saves with homelab">Cloud Sync</button>
+        <button id="clear-all-cache-btn" class="btn-danger" type="button">Clear All Cache</button>
+        <button id="lock-hub-btn" class="btn-secondary" type="button">Back to Study (Esc×2)</button>
+        <button id="hub-home-btn" class="btn-secondary" type="button">Home</button>
+        <button id="hub-proxy-btn" class="btn-secondary" type="button">Proxy (Ultraviolet)</button>
+            <a id="moonlight-launch-btn" class="btn-secondary" href="https://homeassistant.tail9ebc70.ts.net:8443" target="_blank" rel="noopener noreferrer">Stream PC (Moonlight)</a>
+      </div>
+    </header>
+
+    <div class="hub-layout">
+      <aside id="genre-sidebar" class="genre-sidebar" aria-label="Genres">
+        <div class="genre-heading">// GENRES</div>
+        <button class="genre-tab active" data-genre="ALL" type="button"><span>All Titles</span><span class="genre-count" data-count="ALL">0</span></button>
+        <button class="genre-tab" data-genre="PLATFORMER" type="button"><span>Platformer</span><span class="genre-count" data-count="PLATFORMER">0</span></button>
+        <button class="genre-tab" data-genre="ACTION" type="button"><span>Action &amp; Physics</span><span class="genre-count" data-count="ACTION">0</span></button>
+        <button class="genre-tab" data-genre="ARCADE" type="button"><span>Arcade &amp; Runner</span><span class="genre-count" data-count="ARCADE">0</span></button>
+        <button class="genre-tab" data-genre="STRATEGY" type="button"><span>Strategy &amp; Sim</span><span class="genre-count" data-count="STRATEGY">0</span></button>
+        <button class="genre-tab" data-genre="ADVENTURE" type="button"><span>Adventure</span><span class="genre-count" data-count="ADVENTURE">0</span></button>
+      </aside>
+      <div class="hub-main">
+    <div id="filter-bar" class="filter-bar">
+      <button class="filter-pill active" data-filter="ALL" type="button">All</button>
+      <button class="filter-pill" data-filter="CACHED" type="button">Saved Offline</button>
+      <button class="filter-pill" data-filter="HTML" type="button">HTML5</button>
+      <button class="filter-pill" data-filter="RUFFLE" type="button">Ruffle</button>
+      <button class="filter-pill" data-filter="EMU" type="button">Emulated</button>
+    </div>
+
+    <section id="hub-home-view" class="tool-card hidden" style="margin:12px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2>Arcade Home</h2>
+          <p class="study-sub">Quick launch, featured picks, and your right-aligned title list.</p>
+        </div>
+        <button id="hub-home-browse-btn" class="play-btn" type="button">Browse All Titles</button>
+      </div>
+      <div id="home-featured-list" class="bpm-shelf" style="margin-top:12px;"></div>
+    </section>
+    <div id="proxy-launcher" class="tool-card hidden" style="margin:12px 0;">
+      <h3>Ultraviolet / Web Proxy</h3>
+      <p class="study-sub">Enter a URL or game link to open through your Ultraviolet / proxy endpoint.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <input id="proxy-base-input" type="text" placeholder="Proxy base (e.g. /uv/service/ or http://host:port/uv/service/)" style="flex:1 1 240px;" />
+        <input id="proxy-url-input" type="text" placeholder="Target URL (e.g. https://example.com)" style="flex:2 1 280px;" />
+        <button id="proxy-go-btn" class="play-btn" type="button">Open in Player</button>
+      </div>
+    </div>
+    <div id="player-stage" class="player-stage hidden">
+      <div class="player-bar">
+        <div class="player-info">
+          <strong id="player-title"></strong>
+          <span id="player-status" class="player-status"></span>
+        </div>
+        <div class="player-actions">
+          <button id="toggle-touchpad-btn" class="btn-secondary" type="button">Touch Pad</button>
+          <button id="direct-player" class="btn-secondary" type="button">Direct Mode</button>
+          <button id="fullscreen-player" class="btn-secondary" type="button">Fullscreen</button>
+          <button id="panic-player-btn" class="btn-secondary" type="button">Study</button>
+          <button id="close-player" class="btn-danger" type="button">Close</button>
+        </div>
+      </div>
+      <div id="player-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-track"><div id="player-progress-fill" class="progress-fill"></div></div>
+        <span id="player-progress-text" class="progress-text">0%</span>
+      </div>
+      <div class="frame-wrapper">
+        <iframe id="game-frame" class="game-frame" allow="fullscreen; gamepad; autoplay"></iframe>
+        <div id="touch-overlay" class="touch-overlay hidden" aria-hidden="true">
+          <div class="dpad-cluster">
+            <button class="t-btn d-up" data-keys="ArrowUp,KeyW" type="button">▲</button>
+            <button class="t-btn d-left" data-keys="ArrowLeft,KeyA" type="button">◀</button>
+            <button class="t-btn d-right" data-keys="ArrowRight,KeyD" type="button">▶</button>
+            <button class="t-btn d-down" data-keys="ArrowDown,KeyS" type="button">▼</button>
+          </div>
+          <div class="action-cluster">
+            <button class="t-btn act-r" data-keys="KeyR" type="button">R</button>
+            <button class="t-btn act-x" data-keys="KeyX,Enter" type="button">X</button>
+            <button class="t-btn act-b" data-keys="KeyZ,ShiftLeft" type="button">B</button>
+            <button class="t-btn act-a" data-keys="Space" type="button">A</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <div id="games-list" class="games-grid"></div>
+      </div>
+    </div>
+    <button id="open-settings-btn" class="top-right-settings-btn" type="button" title="Settings">⚙ Settings</button>
+    <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-card settings-card">
+        <div class="settings-card-head">
+          <h2 id="settings-modal-title">// SETTINGS</h2>
+          <button id="close-settings-btn" class="btn-danger" type="button">Close</button>
+        </div>
+        <div id="settings-body" class="settings-body">
+          <p class="study-sub" id="settings-user-label">Profile: guest</p>
+          <div class="setting-row"><label for="setting-accent-color">Accent Colour</label><div class="color-pair"><input id="setting-accent-color" type="color" value="#d8b4fe" /><input id="setting-accent-hex" type="text" value="#d8b4fe" maxlength="7" /></div></div>
+          <div class="setting-row"><label for="setting-title-color">Title Colour</label><div class="color-pair"><input id="setting-title-color" type="color" value="#f3e8ff" /><input id="setting-title-hex" type="text" value="#f3e8ff" maxlength="7" /></div></div>
+          <div class="setting-row"><label for="setting-bg-color">Background Colour</label><div class="color-pair"><input id="setting-bg-color" type="color" value="#030206" /><input id="setting-bg-hex" type="text" value="#030206" maxlength="7" /></div></div>
+          <div class="setting-row"><label for="setting-outline-color">Outline Colour</label><div class="color-pair"><input id="setting-outline-color" type="color" value="#d8b4fe" /><input id="setting-outline-hex" type="text" value="#d8b4fe" maxlength="7" /></div></div>
+          <div class="setting-row"><label for="setting-font-family">Font Style</label><select id="setting-font-family" class="settings-select"><option value="system">Default (System UI)</option><option value="mono">Cyberpunk Monospace</option><option value="cyber">Tech Display</option><option value="sans">Clean Geometric Sans</option><option value="serif">Classic Serif</option><option value="retro">Retro Terminal</option></select></div>
+          <div class="setting-row"><label for="setting-grid-style">Background Grid</label><select id="setting-grid-style" class="settings-select"><option value="squares">Cyberpunk Squares</option><option value="circles">Neon Circles (Dots)</option><option value="triangles">Geometric Triangles</option><option value="hex">Tech Diamond / Hex</option><option value="scanlines">CRT Scanlines</option><option value="none">Off (Solid Background)</option></select></div>
+          <div class="setting-presets"><span class="preset-label">Quick Themes</span><div class="preset-chips"><button type="button" class="preset-chip" data-preset="cyber-purple">Pastel Purple</button><button type="button" class="preset-chip" data-preset="matrix-green">Matrix Green</button><button type="button" class="preset-chip" data-preset="synth-pink">Synthwave</button><button type="button" class="preset-chip" data-preset="ice-cyan">Ice Cyan</button><button type="button" class="preset-chip" data-preset="clean-dark">Minimal Dark</button></div></div>
+          <div class="settings-actions"><button id="save-settings-btn" class="play-btn" type="button">Save Settings</button><button id="reset-settings-btn" class="btn-secondary" type="button">Reset</button></div>
+          <p id="settings-status" class="study-sub"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="theme-settings.js"></script>
+</body>
+</html>

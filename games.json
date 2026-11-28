@@ -1,0 +1,169 @@
+{
+  "games": [
+    {
+      "gameID": 1,
+      "gameName": "bitlife",
+      "type": "HTML",
+      "numOfRequest": 4,
+      "coverUrl": "/covers/bitlife-cover.jpg",
+      "heroUrl": "/covers/bitlife-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 29,
+      "lastPlayed": 1795819913
+    },
+    {
+      "gameID": 3,
+      "gameName": "bloons-TD-5",
+      "type": "HTML",
+      "numOfRequest": 2,
+      "coverUrl": "/covers/bloons-td-5-cover.jpg",
+      "heroUrl": "/covers/bloons-td-5-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 4,
+      "gameName": "breaking-the-bank",
+      "type": "HTML",
+      "numOfRequest": 1,
+      "coverUrl": "/covers/breaking-the-bank-cover.jpg",
+      "heroUrl": "/covers/breaking-the-bank-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 5,
+      "gameName": "geometry-dash",
+      "type": "HTML",
+      "numOfRequest": 2,
+      "coverUrl": "/covers/geometry-dash-cover.jpg",
+      "heroUrl": "/covers/geometry-dash-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 6,
+      "gameName": "hanger-2",
+      "type": "HTML",
+      "numOfRequest": 1,
+      "coverUrl": "/covers/hanger-2-cover.jpg",
+      "heroUrl": "/covers/hanger-2-hero.png",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 7,
+      "gameName": "happy-wheels",
+      "type": "HTML",
+      "numOfRequest": 6,
+      "coverUrl": "/covers/happy-wheels-cover.svg",
+      "heroUrl": "/covers/happy-wheels-hero.svg",
+      "favorite": 0,
+      "playtimeSec": 11,
+      "lastPlayed": 1795820475
+    },
+    {
+      "gameID": 8,
+      "gameName": "ragdoll-archers.htm",
+      "type": "HTML",
+      "numOfRequest": 2,
+      "coverUrl": "/covers/ragdoll-archers-htm-cover.jpg",
+      "heroUrl": "/covers/ragdoll-archers-htm-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 11,
+      "lastPlayed": 1795820463
+    },
+    {
+      "gameID": 9,
+      "gameName": "ragdoll-hit",
+      "type": "HTML",
+      "numOfRequest": 2,
+      "coverUrl": "/covers/ragdoll-hit-cover.jpg",
+      "heroUrl": "/covers/ragdoll-hit-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 10,
+      "gameName": "temple-run-2",
+      "type": "HTML",
+      "numOfRequest": 1,
+      "coverUrl": "/covers/temple-run-2-cover.jpg",
+      "heroUrl": "/covers/temple-run-2-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 12,
+      "gameName": "sonic-1.md",
+      "type": "EMU",
+      "numOfRequest": 5,
+      "coverUrl": "/covers/sonic-1-md-cover.svg",
+      "heroUrl": "/covers/sonic-1-md-hero.svg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 13,
+      "gameName": "sonic-1",
+      "type": "HTML",
+      "numOfRequest": 0,
+      "coverUrl": "/covers/sonic-1-cover.jpg",
+      "heroUrl": "/covers/sonic-1-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 14,
+      "gameName": "sonic-2",
+      "type": "HTML",
+      "numOfRequest": 0,
+      "coverUrl": "/covers/sonic-2-cover.jpg",
+      "heroUrl": "/covers/sonic-2-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 15,
+      "gameName": "sonic-the-hedgehog-2-world-rev-a",
+      "type": "HTML",
+      "numOfRequest": 0,
+      "coverUrl": "/covers/sonic-the-hedgehog-2-world-rev-a-cover.jpg",
+      "heroUrl": "/covers/sonic-the-hedgehog-2-world-rev-a-hero.jpg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 16,
+      "gameName": "sonic-2.md",
+      "type": "EMU",
+      "numOfRequest": 0,
+      "coverUrl": "/covers/sonic-2-md-cover.svg",
+      "heroUrl": "/covers/sonic-2-md-hero.svg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    },
+    {
+      "gameID": 17,
+      "gameName": "sonic-the-hedgehog-2-world-rev-a.md",
+      "type": "EMU",
+      "numOfRequest": 0,
+      "coverUrl": "/covers/sonic-the-hedgehog-2-world-rev-a-md-cover.svg",
+      "heroUrl": "/covers/sonic-the-hedgehog-2-world-rev-a-md-hero.svg",
+      "favorite": 0,
+      "playtimeSec": 0,
+      "lastPlayed": 0
+    }
+  ]
+}

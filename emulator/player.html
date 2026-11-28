@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Emulator Player</title>
+  <style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;touch-action:none}#game{width:100%;height:100%}</style>
+</head>
+<body>
+  <div id="game"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    window.EJS_player = "#game";
+    window.EJS_gameName = params.get("name") || "Retro Game";
+    window.EJS_core = params.get("core") || "gba";
+    window.EJS_gameUrl = params.get("rom") || "";
+    const isProxied = location.pathname.includes("/uv/service/") || location.search.includes("_cpo=") || location.pathname.includes("/_cpo") || location.hostname.includes("jsdelivr.net") || location.hostname.includes("jsdelivr.net");
+    window.EJS_pathtodata = isProxied ? "https://cdn.emulatorjs.org/stable/data/" : "data/";
+    window.EJS_threads = false;
+    window.EJS_startOnLoaded = true;
+    window.EJS_color = "#1a9fff";
+    window.EJS_defaultOptions = { "save-state-slot": "1", "ff-ratio": "2.0" };
+    window.EJS_Buttons = { playPause: true, restart: true, mute: true, settings: true, fullscreen: true, saveState: true, loadState: true, screenRecord: false, gamepad: true, cheat: false, volume: true, saveSavFiles: true, loadSavFiles: true, quickSave: true, quickLoad: true, screenshot: false, cacheManager: false };
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" || e.key === "`") window.parent?.postMessage({ type: "ARCADE_PANIC_KEY", key: e.key }, "*"); });
+    window.addEventListener("message", (e) => {
+      const data = e.data;
+      if (!data) return;
+      if (data.ejsCmd) {
+        const cmd = data.ejsCmd; const emu = window.EJS_emulator; if (!cmd || !emu) return; try { if (cmd === "ff") emu.toggleFastForward?.(); if (cmd === "save") emu.saveState?.(); if (cmd === "load") emu.loadState?.(); } catch(_) {}
+      } else if (data.type === "SIMULATE_KEY") {
+        try {
+          window.dispatchEvent(new KeyboardEvent(data.eventType, { key: data.key, code: data.code, keyCode: data.keyCode, which: data.keyCode, bubbles: true, cancelable: true }));
+        } catch(_) {}
+      }
+    });
+  </script>
+  <script>const s=document.createElement("script");s.src=window.EJS_pathtodata+"loader.js";document.body.appendChild(s);</script>
+</body>
+</html>
